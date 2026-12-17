@@ -597,7 +597,7 @@ class SiteTests(unittest.TestCase):
                     }""")
                     self.assertTrue(text_fits, f"Postcard text clipped at 200% on {path}")
 
-    def test_tulips_fill_letter_edges_without_distortion_or_heavy_upscaling(self):
+    def test_tulip_print_is_optional_and_outside_letter(self):
         for width, height in [(320, 568), (390, 844), (1440, 900)]:
             self.page.set_viewport_size({"width": width, "height": height})
             for path in ["", "korean.html"]:
@@ -614,33 +614,13 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(self.page.locator(".postcard-sender").inner_text(), "From Ardhra")
                 self.page.locator(".postcard-open-label").click()
                 self.page.locator("#letter").wait_for(state="visible")
-                image = self.page.locator("#letter .letter-tulips img")
+                self.assertEqual(self.page.locator("#letter img").count(), 0)
+                image = self.page.locator("footer .tulip-print")
+                self.assertFalse(image.is_visible())
+                self.page.locator(".photo-credits summary").click()
+                self.assertTrue(image.is_visible())
                 image.evaluate("el => el.decode()")
-                dimensions = image.evaluate("""el => {
-                    const rect = el.getBoundingClientRect();
-                    const letter = el.closest('#letter').getBoundingClientRect();
-                    const style = getComputedStyle(el.closest('#letter'));
-                    const signature = document.querySelector('.signature').getBoundingClientRect();
-                    return {width: rect.width, height: rect.height, naturalWidth: el.naturalWidth,
-                        naturalHeight: el.naturalHeight, inside: rect.left >= letter.left &&
-                        rect.right <= letter.right && rect.bottom <= letter.bottom,
-                        left: rect.left, right: rect.right, bottom: rect.bottom,
-                        leftEdge: letter.left + parseFloat(style.borderLeftWidth),
-                        rightEdge: letter.right - parseFloat(style.borderRightWidth),
-                        bottomEdge: letter.bottom - parseFloat(style.borderBottomWidth),
-                        fit: getComputedStyle(el).objectFit,
-                        afterSignature: rect.top >= signature.bottom};
-                }""")
-                self.assertEqual(dimensions["fit"], "cover")
-                self.assertLessEqual(max(
-                    dimensions["width"] / dimensions["naturalWidth"],
-                    dimensions["height"] / dimensions["naturalHeight"],
-                ), 1.05)
-                self.assertAlmostEqual(dimensions["left"], dimensions["leftEdge"], delta=1)
-                self.assertAlmostEqual(dimensions["right"], dimensions["rightEdge"], delta=1)
-                self.assertAlmostEqual(dimensions["bottom"], dimensions["bottomEdge"], delta=1)
-                self.assertTrue(dimensions["inside"])
-                self.assertTrue(dimensions["afterSignature"])
+                self.assertLess(image.bounding_box()["width"], self.page.locator("#letter").bounding_box()["width"])
                 close = self.page.locator("[data-close-letter]")
                 self.assertEqual(close.inner_text(), "×")
                 self.assertTrue(close.get_attribute("aria-label"))

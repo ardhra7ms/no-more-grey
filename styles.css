@@ -133,8 +133,8 @@ body[data-letter-open="false"] .language-switch { display: none; }
 .signature { padding-top: 12px; }
 .signature span { display: inline-block; margin-top: 3px; font-weight: 700; }
 .letter-body:lang(ko) { word-break: keep-all; }
-.letter-tulips { display: block; margin: 8px calc(-1 * var(--letter-inline)) calc(-1 * var(--letter-block)); border-radius: 0 0 3px 3px; overflow: hidden; }
-.letter-tulips img { display: block; width: 100%; height: clamp(72px, 14vw, 110px); object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 20%); mask-image: linear-gradient(transparent, #000 20%); }
+.letter-body .signature { margin-bottom: 0; }
+.tulip-print { display: block; width: min(200px, 100%); height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% center; border: 7px solid var(--paper); border-bottom-width: 16px; margin: 8px auto 16px; }
 .site-footer { text-align: center; padding: 12px 24px 28px; color: var(--sky-muted); font-size: .75rem; line-height: 1.8; }
 .site-footer p { max-width: 580px; margin: 0 auto; }
 .site-footer p + p { margin-top: 4px; }
@@ -213,7 +213,7 @@ dialog p { line-height: 1.7; }
 
 @media (forced-colors: active) {
   body, .site-header { background: Canvas; color: CanvasText; }
-  body::before, body::after, .letter-tulips { display: none; }
+  body::before, body::after { display: none; }
   .language-switch a, .site-footer, .dedication, .bookmark-note { color: CanvasText; }
   .letter, .envelope-front, .envelope-back, dialog, .playlist-card, .fold-cover, .fold-base { border: 1px solid CanvasText; }
   .language-switch a[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -3px; }
