@@ -134,13 +134,9 @@ body[data-letter-open="false"] .language-switch { display: none; }
 .signature span { display: inline-block; margin-top: 3px; font-weight: 700; }
 .letter-body:lang(ko) { word-break: keep-all; }
 .letter-body .signature { margin-bottom: 0; }
-.tulip-print { display: block; width: min(200px, 100%); height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% center; border: 7px solid var(--paper); border-bottom-width: 16px; margin: 8px auto 16px; }
 .site-footer { text-align: center; padding: 12px 24px 28px; color: var(--sky-muted); font-size: .75rem; line-height: 1.8; }
 .site-footer p { max-width: 580px; margin: 0 auto; }
 .site-footer p + p { margin-top: 4px; }
-.photo-credits { max-width: 580px; margin: 6px auto 0; }
-.photo-credits summary { width: fit-content; margin: auto; min-height: 44px; padding: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.photo-credits a { display: inline-flex; align-items: center; min-height: 44px; }
 dialog { color: var(--ink); color-scheme: light; background: var(--paper) url("assets/paper-grain.png") repeat; width: min(440px, calc(100% - 32px)); border: 1px solid #aaa28c; border-radius: 4px; padding: 24px; max-height: calc(100dvh - 40px); overflow-y: auto; }
 dialog::backdrop { background: #33250065; }
 .dialog-heading { display: flex; gap: 16px; justify-content: space-between; align-items: center; }
@@ -191,7 +187,7 @@ dialog p { line-height: 1.7; }
 .bookmark-fold[open] .fold-closed-label { display: none; }
 .fold-label { text-decoration: underline; text-underline-offset: 5px; line-height: 44px; }
 .bookmark-note { margin: 12px -20px 0; color: var(--sky-muted); line-height: 1.65; }
-:is(.wordmark, .site-header nav > a, .share-button, .playlist-note, .language-switch a, .envelope, .back-link, .bookmark-fold summary, .photo-credits summary):focus-visible { outline-color: #ffe38d; box-shadow: 0 0 0 7px var(--sky); }
+:is(.wordmark, .site-header nav > a, .share-button, .playlist-note, .language-switch a, .envelope, .back-link, .bookmark-fold summary):focus-visible { outline-color: #ffe38d; box-shadow: 0 0 0 7px var(--sky); }
 
 @media (max-width: 480px) {
   .wordmark, .site-header nav > a { font-size: .875rem; }

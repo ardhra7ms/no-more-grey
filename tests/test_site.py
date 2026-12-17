@@ -463,16 +463,8 @@ class SiteTests(unittest.TestCase):
             for removed in ["Bunny characters", "unofficial fan site", "비공식 팬 사이트", "토끼 캐릭터"]:
                 self.assertNotIn(removed, text)
             self.assertEqual(footer.get_by_role("link", name="Gnu-Bricoleur", exact=True).count(), 0)
-            if path == "bookmark.html":
-                self.assertEqual(footer.locator(".photo-credits").count(), 0)
-                continue
-            summary = footer.locator(".photo-credits summary")
-            summary.focus()
-            summary.press("Enter")
-            self.assertIn("Grey Suit", footer.locator(".photo-credits p").inner_text())
+            self.assertEqual(footer.locator(".photo-credits, .tulip-print").count(), 0)
             self.assert_accessibility()
-            summary.press("Space")
-            self.assertFalse(footer.locator(".photo-credits p").is_visible())
 
     def test_aurora_settles_without_a_pause_control_and_respects_reduced_motion(self):
         state = """() => ['::before', '::after'].map(pseudo => {
@@ -597,7 +589,7 @@ class SiteTests(unittest.TestCase):
                     }""")
                     self.assertTrue(text_fits, f"Postcard text clipped at 200% on {path}")
 
-    def test_tulip_print_is_optional_and_outside_letter(self):
+    def test_postcard_opens_letter_without_photo(self):
         for width, height in [(320, 568), (390, 844), (1440, 900)]:
             self.page.set_viewport_size({"width": width, "height": height})
             for path in ["", "korean.html"]:
@@ -615,12 +607,6 @@ class SiteTests(unittest.TestCase):
                 self.page.locator(".postcard-open-label").click()
                 self.page.locator("#letter").wait_for(state="visible")
                 self.assertEqual(self.page.locator("#letter img").count(), 0)
-                image = self.page.locator("footer .tulip-print")
-                self.assertFalse(image.is_visible())
-                self.page.locator(".photo-credits summary").click()
-                self.assertTrue(image.is_visible())
-                image.evaluate("el => el.decode()")
-                self.assertLess(image.bounding_box()["width"], self.page.locator("#letter").bounding_box()["width"])
                 close = self.page.locator("[data-close-letter]")
                 self.assertEqual(close.inner_text(), "×")
                 self.assertTrue(close.get_attribute("aria-label"))
